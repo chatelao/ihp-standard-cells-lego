@@ -73,8 +73,8 @@ Legend: G=Polysilicon
 0  & oOOOo & 
 9  +   O   +
 8  &   O I &
-7    I O i
-6    i O  
+7    I O I
+6    i O i
 5      O O
 4  cCCCc o c
 3  C   C   C

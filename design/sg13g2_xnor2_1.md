@@ -86,13 +86,13 @@ Legend: +/&=VDD, -/_=VSS, I/i=Metal 1 Input, O/o=Metal 1 Output, c/i/o/&/_=Conta
 
 ## Connectivity Matrix
 
-| Silicon | Y | VSS | Internal1 | A |
-| --- | --- | --- | --- | --- |
-| NMOS1 |   | X |   |   |
-| NMOS2 | X | X | X |   |
-| PMOS1 | X |   | X |   |
-| PMOS2 | X |   |   |   |
-| Poly1 |   |   | X | X |
+| Silicon | VDD | VSS | Internal1 | Y | A |
+| --- | --- | --- | --- | --- | --- |
+| NMOS1 |   | X |   |   |   |
+| NMOS2 |   | X | X | X |   |
+| PMOS1 | X |   | X | X |   |
+| PMOS2 | X |   |   |   |   |
+| Poly1 |   |   | X |   | X |
 
 ## Silicon Neighbourhood
 

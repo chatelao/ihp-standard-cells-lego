@@ -86,7 +86,7 @@ Legend: +/&=VDD, -/_=VSS, I/i=Metal 1 Input, O/o=Metal 1 Output, c/i/o/&/_=Conta
 
 ## Connectivity Matrix
 
-| Silicon | VDD | VSS | VSS2 | Q | D | GATE |
+| Silicon | VDD | VSS | Internal1 | Q | D | GATE |
 | --- | --- | --- | --- | --- | --- | --- |
 | NMOS1 |   | X | X | X |   |   |
 | NMOS2 |   | X | X |   |   |   |

@@ -74,7 +74,7 @@ Legend: G=Polysilicon
 9  C O C  CCCC   CC
 8   Oo c  CCCc   cC
 7   OO    CCC    CC
-6   OOcCCCCCc i iCC
+6   OOcCCCCCC i iCC
 5   OO      C    CC
 4  cOoCcCCcCCcC_-cC
 3  C OCC--CC CC--CC
