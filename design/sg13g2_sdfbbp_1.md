@@ -86,22 +86,22 @@ Legend: +/&=VDD, -/_=VSS, I/i=Metal 1 Input, O/o=Metal 1 Output, c/i/o/&/_=Conta
 
 ## Connectivity Matrix
 
-| Silicon | VDD | VSS | CLK | Internal1 | RESET_B | SCD | Q | Q_N | D | SCE | SET_B |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| NMOS1 |   | X | X |   |   |   |   |   |   |   |   |
-| NMOS2 |   | X | X |   | X |   |   |   |   |   |   |
-| NMOS3 |   | X |   |   | X |   |   | X |   |   |   |
-| NMOS4 |   | X |   | X |   |   | X |   |   |   |   |
-| NMOS5 |   | X | X |   |   |   |   |   |   |   |   |
-| PMOS1 | X |   | X |   | X |   |   |   |   |   |   |
-| PMOS2 | X |   |   |   | X |   |   | X |   |   |   |
-| PMOS3 | X |   |   | X |   |   | X |   |   |   |   |
-| PMOS4 |   |   | X |   |   | X |   |   |   |   |   |
-| PMOS5 |   |   | X |   |   |   |   |   |   |   |   |
-| PMOS6 | X |   |   |   |   |   |   |   |   |   |   |
-| Poly1 |   |   | X |   |   | X |   |   | X | X |   |
-| Poly2 | X | X | X |   | X |   |   |   |   |   | X |
-| Poly3 |   |   |   | X | X |   |   |   |   |   |   |
+| Silicon | VDD | VSS | Internal1 | Internal2 | Internal3 | Internal4 | Q | Q_N | CLK | D | RESET_B | SCD | SCE | SET_B |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| NMOS1 |   | X | X |   |   |   |   |   |   |   |   |   |   |   |
+| NMOS2 |   | X | X | X |   |   |   |   |   |   |   |   |   |   |
+| NMOS3 |   | X |   | X |   |   |   | X |   |   |   |   |   |   |
+| NMOS4 |   | X |   |   | X |   | X |   |   |   |   |   |   |   |
+| NMOS5 |   | X | X |   |   |   |   |   |   |   |   |   |   |   |
+| PMOS1 | X |   | X | X |   |   |   |   |   |   |   |   |   |   |
+| PMOS2 | X |   |   | X |   |   |   | X |   |   |   |   |   |   |
+| PMOS3 | X |   |   |   | X |   | X |   |   |   |   |   |   |   |
+| PMOS4 |   |   | X |   |   | X |   |   |   |   |   |   |   |   |
+| PMOS5 |   |   | X |   |   |   |   |   |   |   |   |   |   |   |
+| PMOS6 | X |   |   |   |   |   |   |   |   |   |   |   |   |   |
+| Poly1 |   |   | X |   |   |   |   |   |   | X |   | X | X |   |
+| Poly2 | X | X | X | X |   |   |   |   | X |   |   |   |   | X |
+| Poly3 |   |   |   | X | X |   |   |   |   |   | X |   |   |   |
 
 ## Silicon Neighbourhood
 

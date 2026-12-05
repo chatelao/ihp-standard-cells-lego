@@ -86,22 +86,22 @@ Legend: +/&=VDD, -/_=VSS, I/i=Metal 1 Input, O/o=Metal 1 Output, c/i/o/&/_=Conta
 
 ## Connectivity Matrix
 
-| Silicon | VDD | VSS | Internal1 | SCE | Q | Q_N | CLK | D | RESET_B | SCD |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| NMOS1 |   | X |   | X |   |   |   |   |   |   |
-| NMOS2 |   | X |   | X |   |   |   |   |   |   |
-| NMOS3 |   | X |   | X |   |   |   |   |   |   |
-| NMOS4 |   |   |   | X |   |   |   |   |   |   |
-| NMOS5 |   | X | X |   | X | X |   |   |   |   |
-| PMOS1 | X |   | X | X | X | X |   |   |   |   |
-| PMOS2 | X |   |   | X |   |   |   |   |   |   |
-| PMOS3 | X |   |   | X |   |   |   |   |   |   |
-| Poly1 | X |   |   | X |   |   |   |   | X |   |
-| Poly2 | X |   |   | X |   |   |   | X |   | X |
-| Poly3 |   |   |   | X |   |   |   |   |   |   |
-| Poly4 |   |   |   |   |   |   | X |   |   |   |
-| Poly5 | X |   | X | X |   | X |   |   |   |   |
-| Poly6 |   |   |   | X |   |   |   |   |   |   |
+| Silicon | VDD | VSS | Internal1 | Internal2 | Q | Q_N | CLK | D | RESET_B | SCD | SCE |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| NMOS1 |   | X | X |   |   |   |   |   |   |   |   |
+| NMOS2 |   | X | X |   |   |   |   |   |   |   |   |
+| NMOS3 |   | X | X |   |   |   |   |   |   |   |   |
+| NMOS4 |   |   | X |   |   |   |   |   |   |   |   |
+| NMOS5 |   | X |   | X | X | X |   |   |   |   |   |
+| PMOS1 | X |   | X | X | X | X |   |   |   |   |   |
+| PMOS2 | X |   | X |   |   |   |   |   |   |   |   |
+| PMOS3 | X |   | X |   |   |   |   |   |   |   |   |
+| Poly1 | X |   | X |   |   |   |   |   | X |   |   |
+| Poly2 | X |   | X |   |   |   |   | X |   | X | X |
+| Poly3 |   |   | X |   |   |   |   |   |   |   |   |
+| Poly4 |   |   |   |   |   |   | X |   |   |   |   |
+| Poly5 | X |   | X | X |   | X |   |   |   |   |   |
+| Poly6 |   |   | X |   |   |   |   |   |   |   |   |
 
 ## Silicon Neighbourhood
 

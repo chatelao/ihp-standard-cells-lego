@@ -341,7 +341,24 @@ def generate_ldr(cif_data, cell_name, pin_dirs=None):
                     ngrid[i][k] = color
                     claimed[i][k] = True
 
-    # 6. Contacts (L6D0): snap to nearest valid EVEN-Z stud that has Metal 1 above it; rails on EVEN X
+    # Helper to detect if a CIF contact box lies on/near CIF Polysilicon (L5D0)
+    poly_geoms = cif_data["layers"].get("L5D0", [])
+
+    def is_cif_poly_contact(cx, cz):
+        for pg in poly_geoms:
+            if pg["type"] == "box":
+                px1, pz1, px2, pz2 = pg["coords"]
+                if px1 - 8 <= cx <= px2 + 8 and pz1 - 8 <= cz <= pz2 + 8:
+                    return True
+            elif pg["type"] == "polygon":
+                if is_point_in_poly(cx, cz, pg["points"]):
+                    return True
+                for dx, dz in ((-6, 0), (6, 0), (0, -6), (0, 6)):
+                    if is_point_in_poly(cx + dx, cz + dz, pg["points"]):
+                        return True
+        return False
+
+    # 6. Contacts (L6D0): snap to nearest valid stud under Metal 1; Gate contacts prefer poly_grid studs
     contact_studs = set()
     contact_base_lines = []
     contact_brick_lines = []
@@ -353,15 +370,32 @@ def generate_ldr(cif_data, cell_name, pin_dirs=None):
                 continue
             x1, z1, x2, z2 = geom["coords"]
             cx, cz = (x1 + x2) / 2, (z1 + z2) / 2
+            on_poly_cif = is_cif_poly_contact(cx, cz)
             best_stud = None
             min_dist = float("inf")
-            # Prefer studs occupied by Metal 1 (claimed[i][k])
-            for require_m1 in (True, False):
+
+            if on_poly_cif:
+                search_tiers = [
+                    (True, True, True),    # claimed + poly + even Z
+                    (True, True, False),   # claimed + poly + any Z (e.g. Z=5/7)
+                    (True, False, True),   # fallback: claimed + even Z
+                    (False, False, True),
+                ]
+            else:
+                search_tiers = [
+                    (True, False, True),   # claimed + even Z
+                    (False, False, True),
+                ]
+
+            for require_m1, require_poly, require_even_z in search_tiers:
                 for i in range(w_studs):
-                    for k in range(0, d_studs, 2):  # EVEN Z tracks
+                    z_iter = range(0, d_studs, 2) if require_even_z else range(1, d_studs - 1)
+                    for k in z_iter:
                         if k in (0, 14) and i % 2 != 0:
                             continue  # Rail contacts on EVEN X
                         if require_m1 and not claimed[i][k]:
+                            continue
+                        if require_poly and poly_grid[i][k] != COLOR_POLY:
                             continue
                         sx, sz = i * 20 + 10, k * 20 + 10
                         dist = abs(sx - cx) + abs(sz - cz)

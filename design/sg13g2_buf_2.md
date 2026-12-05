@@ -92,7 +92,7 @@ Legend: +/&=VDD, -/_=VSS, I/i=Metal 1 Input, O/o=Metal 1 Output, C=Internal Conn
 
 ## Connectivity Matrix
 
-| Silicon | VDD2 | X | Input1 |
+| Silicon | VDD | VSS | Input1 |
 | --- | --- | --- | --- |
 | NMOS1 |   | X |   |
 | NMOS2 |   | X |   |

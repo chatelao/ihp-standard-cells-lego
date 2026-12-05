@@ -72,7 +72,7 @@ Legend: G=Polysilicon
 1  CC++ CCC   CCCCC++CC ++OO
 0  cC   CCc  CCCCCc& cC &+oO
 9  CCCCCCCCCCCCCCCCI CC ++OO
-8  cCC i Cc  CC cCCIICCC& oO
+8  cCC i cC  CC cCCIICCC& oO
 7  C C I CCCCCCCCCCII CCC OO
 6  CCc   cCcCCcCccCIi CCcCOO
 5  C CCCCC CCCCCCCC-- CC -OO
@@ -86,13 +86,13 @@ Legend: +/&=VDD, -/_=VSS, I/i=Metal 1 Input, O/o=Metal 1 Output, c/i/o/&/_=Conta
 
 ## Connectivity Matrix
 
-| Silicon | VDD | VDD2 | VSS | Internal1 | GCLK | CLK | GATE |
+| Silicon | VDD | VSS | Internal1 | Internal2 | GCLK | CLK | GATE |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| NMOS1 |   |   | X |   |   |   |   |
+| NMOS1 |   | X |   |   |   |   |   |
 | NMOS2 |   | X | X | X | X |   |   |
-| PMOS1 | X | X |   | X | X |   | X |
+| PMOS1 | X |   | X | X | X |   | X |
 | Poly1 | X | X | X | X |   | X | X |
-| Poly2 |   |   | X | X | X |   |   |
+| Poly2 |   | X |   | X | X |   |   |
 
 ## Silicon Neighbourhood
 

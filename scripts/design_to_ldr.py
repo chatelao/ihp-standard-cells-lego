@@ -226,7 +226,21 @@ def generate_ldr_from_layers(cell_name, layers, macro_data, cif_data=None):
         m1_lines = []
 
         if macro_data:
+            def _allowed_chars(pin):
+                if pin["name"] == "VDD":
+                    return {"+", "&"}
+                if pin["name"] == "VSS":
+                    return {"-", "_"}
+                if pin["direction"] in ("OUTPUT", "TRISTATE"):
+                    return {"O", "o"}
+                if pin["direction"] in ("INPUT", "INOUT"):
+                    return {"I", "i"}
+                return set(COLOR_MAP_REV.keys()) | set(CONTACT_MAP.keys())
+
+            # First pass: assign via LEF Metal1 RECTs (strictly matching compatible pin characters)
+            pin_grids = {}
             for pin in macro_data["pins"]:
+                allowed = _allowed_chars(pin)
                 pin_grid = [[None for _ in range(h)] for _ in range(w)]
                 has_pin_parts = False
                 for rect in pin["rects"]:
@@ -239,13 +253,70 @@ def generate_ldr_from_layers(cell_name, layers, macro_data, cif_data=None):
                             for iz in range(min(z1, z2), max(z1, z2)):
                                 if 0 <= ix < w and 0 <= iz < h and not assigned[ix][iz]:
                                     char = grid[ix][iz]
-                                    if char:
+                                    if char and char in allowed:
                                         real_char = CONTACT_MAP.get(char, char)
                                         color = COLOR_MAP_REV.get(real_char)
                                         if color is not None:
                                             pin_grid[ix][iz] = color
                                             assigned[ix][iz] = True
                                             has_pin_parts = True
+                pin_grids[pin["name"]] = (pin, pin_grid, has_pin_parts)
+
+            # Second pass: for any INPUT/OUTPUT pin that got 0 studs (e.g. /handmade offsets),
+            # claim the nearest unassigned 4-connected blob of matching characters within 2.5 studs.
+            for pin_name, (pin, pin_grid, has_pin_parts) in pin_grids.items():
+                if has_pin_parts or pin["name"] in ("VDD", "VSS"):
+                    continue
+                allowed = _allowed_chars(pin)
+                m1_rects = [r["coords"] for r in pin["rects"] if r["layer"] == "Metal1"]
+                if not m1_rects:
+                    continue
+                rx = sum((r[0] + r[2]) / 2 for r in m1_rects) / len(m1_rects) * 20 / 0.27 / 20
+                rz = (sum((r[1] + r[3]) / 2 for r in m1_rects) / len(m1_rects) * 20 / 0.27 + 10) / 20
+                best_seed = None
+                best_dist = float("inf")
+                for ix in range(w):
+                    for iz in range(h):
+                        if not assigned[ix][iz] and grid[ix][iz] in allowed:
+                            d = abs(ix - rx) + abs(iz - rz)
+                            if d < best_dist:
+                                best_dist = d
+                                best_seed = (ix, iz)
+                if best_seed is not None and best_dist <= 3.0:
+                    q = [best_seed]
+                    assigned[best_seed[0]][best_seed[1]] = True
+                    while q:
+                        ux, uz = q.pop(0)
+                        char = grid[ux][uz]
+                        real_char = CONTACT_MAP.get(char, char)
+                        pin_grid[ux][uz] = COLOR_MAP_REV.get(real_char)
+                        has_pin_parts = True
+                        for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                            nx, nz = ux + dx, uz + dz
+                            if 0 <= nx < w and 0 <= nz < h and not assigned[nx][nz] and grid[nx][nz] in allowed:
+                                assigned[nx][nz] = True
+                                q.append((nx, nz))
+                # Third pass: if a handmade pin (e.g. xor2_1 Pin B) used 'C'/'c' in its LEF RECT, claim those
+                if not has_pin_parts:
+                    for rect in pin["rects"]:
+                        if rect["layer"] == "Metal1":
+                            x1 = int(math.floor(rect["coords"][0] * 20 / 0.27 / 20))
+                            z1 = int(math.floor((rect["coords"][1] * 20 / 0.27 + 10) / 20))
+                            x2 = int(math.ceil(rect["coords"][2] * 20 / 0.27 / 20))
+                            z2 = int(math.ceil((rect["coords"][3] * 20 / 0.27 + 10) / 20))
+                            for ix in range(min(x1, x2), max(x1, x2)):
+                                for iz in range(min(z1, z2), max(z1, z2)):
+                                    if 0 <= ix < w and 0 <= iz < h and not assigned[ix][iz] and grid[ix][iz]:
+                                        char = grid[ix][iz]
+                                        real_char = CONTACT_MAP.get(char, char)
+                                        color = COLOR_MAP_REV.get(real_char)
+                                        if color is not None:
+                                            pin_grid[ix][iz] = color
+                                            assigned[ix][iz] = True
+                                            has_pin_parts = True
+                pin_grids[pin_name] = (pin, pin_grid, has_pin_parts)
+
+            for pin_name, (pin, pin_grid, has_pin_parts) in pin_grids.items():
                 if has_pin_parts:
                     pin_label = (
                         f"0 // {pin['name']} Rail" if pin["name"] in ["VDD", "VSS"] else f"0 // Pin {pin['name']}"
